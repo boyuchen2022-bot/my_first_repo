@@ -72,6 +72,8 @@ def test_tasks(client):
         _execute(client, "把任务 #1 改为 复习第二章")["tasks"][0]["title"]
         == "复习第二章"
     )
+    assert _execute(client, "修改任务 1 为 整理大纲")["tasks"][0]["title"] == "整理大纲"
+    assert "整理大纲" in _ask(client, "查看任务 #1")["reply"]
     assert _execute(client, "完成任务 #1")["tasks"][0]["done"]
     assert not _ask(client, "不要删除任务 #1")["confirmation"]
     assert _execute(client, "删除任务 #1")["tasks"] == []
@@ -88,7 +90,8 @@ def test_book_progress_and_loan(client):
     assert "30/120" in _ask(client, "查询《小王子》")["reply"]
     assert not _ask(client, "《小王子》读到第130页")["confirmation"]
     assert _execute(client, "把《小王子》进度更新为50%")["books"][0]["page"] == 60
-    lent = _execute(client, "把《小王子》借给小林 14天")["books"][0]
+    assert not _ask(client, "《小王子》读到第-5页")["confirmation"]
+    lent = _execute(client, "把《小王子》借给小林，14天后归还")["books"][0]
     assert (
         lent["borrower"] == "小林"
         and lent["due"] == (library.today() + timedelta(days=14)).isoformat()

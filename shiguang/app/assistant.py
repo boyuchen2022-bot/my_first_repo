@@ -175,7 +175,9 @@ def _classify(message: str, provider: str) -> str | None:
 def _rules(text: str) -> str:
     """识别明确的写入动词，供模型结果校验和服务离线时使用。"""
     words = re.sub(r"《[^》]+》", "《书》", text)
-    if re.search("不要|别帮|无需|不用|不想|不需要|如何|怎么|帮助|教程", words):
+    if re.search(
+        "不要|别帮|无需|不用|不想|不需要|如何|怎么|帮助|教程|别删|不删|取消删除", words
+    ):
         return "使用帮助"
     is_task = re.search("任务|待办|提醒|计划|todo", words, re.IGNORECASE)
     query = re.search(
@@ -194,14 +196,20 @@ def _rules(text: str) -> str:
                 and "已完成" not in words
             ):
                 return "修改任务"
-            if re.search("完成|勾选|打勾|做完", words) and "未完成" not in words:
+            if re.search("完成|勾选|打勾|做完", words) and not re.search(
+                "未完成|待完成|没完成|^已完成任务$", words
+            ):
                 return "完成任务"
         return "查询任务"
     if not query:
-        if re.search("归还|还书|还了|还回", words):
-            return "归还图书"
-        if re.search("借给|借出|借走|借书", words):
+        if re.search("借给|借出|借走|借书", words) and not re.search(
+            "已借出|借出去的|没归还|未归还", words
+        ):
             return "借出图书"
+        if re.search("归还|还书|还了|还回", words) and not re.search(
+            "未归还|已归还|没归还|待归还", words
+        ):
+            return "归还图书"
         if re.search("新增|添加|新建|加入|录入|收录|加一|入库|加到|想读|^加", words):
             return "新增图书"
         if re.search(
@@ -304,6 +312,7 @@ def confirm(request: Confirmation, user: Annotated[dict, Depends(core.writer)]):
 
 
 def _date(text: str, default_days: int | None = None) -> str | None:
+    text = re.sub(r"《[^》]+》", "", text)
     match = re.search(r"\d{4}-\d{1,2}-\d{1,2}", text)
     if match:
         try:
@@ -332,7 +341,7 @@ def _target(text: str, rows: list[dict], label: str) -> dict:
     pattern = (
         r"(?:#|编号|任务|待办)\s*(\d+)" if label == "任务" else r"(?:#|编号)\s*(\d+)"
     )
-    number = re.search(pattern, text)
+    number = re.search(pattern, re.sub(r"《[^》]+》", "", text))
     name = _name(text) if label == "图书" else None
     if number:
         hits = [r for r in rows if r["id"] == int(number[1])]
@@ -374,7 +383,7 @@ def _task_plan(intent: str, text: str, state: dict) -> Plan:
             raise ValueError(f"{label}已完成。")
         return Plan(intent, "完成" + label, {"done": True}, task)
     change = re.search(
-        r"(?:改为|改成|改名为|修改为|更新为|重命名为|调整为|[:：])\s*(.+)", text
+        r"(?:改为|改成|改名为|修改为|更新为|重命名为|调整为|\d\s*为|[:：])\s*(.+)", text
     )
     title = change[1].strip(" 「」“”") if change else ""
     data = {"due": due} if due else {}
@@ -405,11 +414,13 @@ def _book_plan(intent: str, text: str, books: list[dict]) -> Plan:
         author = re.search(
             r"作者[为是 ：:]*([^，,。]+?)(?=\s*共?\d+\s*页|[,，。]|$)", text
         )
-        pages = re.search(r"(\d+)\s*页", text)
+        pages = re.search(
+            r"(?:总页数[为是 ：:]*(\d+)|(\d+)\s*页)", re.sub(r"《[^》]+》", "", text)
+        )
         fields = {
             "title": name,
             "author": author[1].strip() if author else "",
-            "pages": int(pages[1]) if pages else 1,
+            "pages": int(pages[1] or pages[2]) if pages else 1,
         }
         if any(b["title"] == name and b["author"] == fields["author"] for b in books):
             raise ValueError("这本书已在书架中，可以直接更新进度。")
@@ -421,9 +432,11 @@ def _book_plan(intent: str, text: str, books: list[dict]) -> Plan:
     book = _target(text, books, "图书")
     label = f"《{book['title']}》"
     if intent == "更新进度":
-        page = re.search(r"(\d+)\s*(页|%|％)", text)
+        page = re.search(r"([+-]?\d+)\s*(页|%|％)", re.sub(r"《[^》]+》", "", text))
         if page:
             value = int(page[1])
+            if value < 0:
+                raise ValueError("阅读进度不能为负数。")
             if page[2] != "页":
                 if value > 100:
                     raise ValueError("进度不能超过 100%。")
@@ -485,6 +498,9 @@ def _query(intent: str, text: str, state: dict) -> str:
             f"还有 {pending} 项任务待完成，{len(loans)} 本书借出中。"
         )
     if intent == "查询任务":
+        selected = re.search(r"(?:#|编号|任务|待办)\s*(\d+)", text)
+        if selected:
+            tasks = [t for t in tasks if t["id"] == int(selected[1])]
         if "已完成" in text:
             tasks = [t for t in tasks if t["done"]]
         elif re.search("待办|未完成|没完成|待完成|还有|逾期", text):
@@ -525,6 +541,8 @@ def _query(intent: str, text: str, state: dict) -> str:
             books = [b for b in books if 0 < b["page"] < b["pages"]]
         if "已读完" in text:
             books = [b for b in books if b["page"] == b["pages"]]
+        if "未读完" in text:
+            books = [b for b in books if b["page"] < b["pages"]]
         lines = [
             f"#{b['id']} 《{b['title']}》 {b['author']} · {b['page']}/{b['pages']} 页"
             + (" · 已借出" if b["borrower"] else "")

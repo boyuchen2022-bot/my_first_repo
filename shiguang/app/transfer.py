@@ -31,27 +31,33 @@ NUMBERS = {"pages", "page", "cover", "id"}
 MAX_FILE = 1024 * 1024
 
 
-def _book_rows(text: str, suffix: str) -> list[dict]:
+def _text_rows(stream: io.StringIO):
+    for n, line in enumerate(stream, 1):
+        if not line.strip():
+            continue
+        parts = [s.strip() for s in line.split("|", 4)]
+        if len(parts) > 4:
+            raise ValueError(f"第 {n} 行请按 书名 | 作者 | 总页数 | 分类 填写")
+        parts[0] = parts[0].removeprefix("《").removesuffix("》")
+        yield dict(zip(("title", "author", "pages", "category"), parts))
+
+
+def _book_rows(text: str, suffix: str, preview: bool) -> list[dict]:
+    stream = io.StringIO(text, newline="")
     if suffix == ".txt":
-        rows = []
-        for n, line in enumerate(text.splitlines(), 1):
-            if not line.strip():
-                continue
-            parts = [s.strip() for s in line.split("|")]
-            if len(parts) > 4:
-                raise ValueError(f"第 {n} 行请按 书名 | 作者 | 总页数 | 分类 填写")
-            parts[0] = parts[0].removeprefix("《").removesuffix("》")
-            rows.append(dict(zip(("title", "author", "pages", "category"), parts)))
+        rows = _text_rows(stream)
     else:
-        reader = csv.DictReader(io.StringIO(text, newline=""), strict=True)
+        reader = csv.DictReader(stream, strict=True)
         keys = [COLUMNS.get(k.strip(), k.strip()) for k in reader.fieldnames or []]
         if "title" not in keys or len(set(keys)) != len(keys):
             raise ValueError("CSV 表头需包含「书名」或 title，且列名不能重复")
         reader.fieldnames = keys
-        rows = list(reader)
+        rows = reader
 
     result = []
     for n, row in enumerate(rows, 1):
+        if preview and n > 500:
+            raise ValueError("助手一次最多预览 500 条记录，请分批上传")
         if None in row or None in row.values():
             raise ValueError(f"第 {n} 条图书的列数与表头不符")
         fields = {}
@@ -129,7 +135,7 @@ def read_file(
                 raise ValueError("不支持此导出版本")
             books, tasks = payload.get("books", []), payload.get("tasks", [])
         else:
-            books, tasks = _book_rows(text, suffix), []
+            books, tasks = _book_rows(text, suffix, preview), []
         if not isinstance(books, list) or not isinstance(tasks, list):
             raise TypeError("books 和 tasks 必须是数组")
         if not books and not tasks:

@@ -1,1 +1,23 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拾光书架</title><body style="background:#fbf7ef;color:#362722;font:18px/1.7 Microsoft YaHei,sans-serif;display:grid;min-height:90vh;place-items:center;text-align:center"><main><img width="78" alt="" src="/static/mark.svg"><h1 style="letter-spacing:.14em">拾光书架</h1><p>收藏一本书，记下每一页的进度。</p><a style="color:#b74724" href="/docs">查看接口文档</a></main></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>拾光书架 · 我的阅读空间</title>
+  <link rel="icon" href="/static/mark.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <button class="brand" data-go="home"><img alt="" src="/static/mark.svg">拾光书架</button>
+    <nav aria-label="主导航"></nav>
+    <div id="account" class="row"></div>
+  </div></header>
+  <main class="wrap" id="main"><p class="empty">正在整理书架…</p></main>
+  <footer class="wrap" id="foot"></footer>
+  <dialog id="panel" aria-labelledby="heading"></dialog>
+  <output id="notice" aria-live="polite"></output>
+</body>
+</html>
