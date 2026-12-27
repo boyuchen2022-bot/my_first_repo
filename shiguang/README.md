@@ -37,3 +37,14 @@ python -m venv .venv
 - `GET /api/state` 查看当前书架。`/api/books`、`/api/tasks` 可用 POST 创建，路径后加 /{id} 用 PATCH 更新或 DELETE 删除。
 - `GET /api/showcase` 只返回虚构示例。日期按北京时间计算。进度不允许超过总页数。
 
+
+3. 读书助手支持自然语言处理任务、进度和借阅。见 [Ollama 实测记录](evidence/03-ollama.json)。`python -m tools.check_chat` 使用临时库和本机真实模型复核。
+
+## 模型接入与命令
+
+在 Ollama 中运行 `ollama pull qwen2.5:1.5b`，启动 Ollama，默认监听回环端口 11434。按需复制 `.env.example` 为 `.env`。云端使用兼容 Chat Completions 的 HTTPS 服务，填写 CLOUD_BASE_URL（含供应商要求的版本路径，程序追加 /chat/completions）、CLOUD_MODEL 和 CLOUD_API_KEY 并重启。密钥只放后端。本次实测包含本地 Ollama 和模拟云端接口，未使用真实云密钥。
+
+`POST /api/chat` 接收 multipart 表单 message、provider 和可选的 file。auto 优先本地 Ollama，rules 仅用规则，ollama 选择本地，cloud 显式选择云端。模型只接收白名单词构成的指令摘要，具体字段及附件由本地解析。模型识别结果与写入动词不符时使用本地规则，响应中 provider 标识实际来源。写操作先预览，调用 `POST /api/chat/confirm` 传入 JSON 的 confirmation，五分钟内一次有效。演示使用单进程，不在进程间共享待确认的操作。
+
+试着依次发送“新增任务 明天整理读书笔记”“查看我的任务”“把任务 #1 改为 复习第二章”“完成任务 #1”“删除任务 #1”。请按返回的实际编号替换 #1。也支持“《小王子》读到第 90 页”“把《小王子》借给小林 14 天”“归还《小王子》”。
+

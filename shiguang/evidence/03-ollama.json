@@ -1,0 +1,81 @@
+{
+  "checked_at": "2026-12-27T18:27:57+08:00",
+  "model": "qwen2.5:1.5b",
+  "actions": [
+    {
+      "input": "新增任务 明天整理读书笔记",
+      "provider": "ollama",
+      "reply": "操作预览\n新增任务「整理读书笔记」（截止 2026-12-28）\n请在 5 分钟内确认，确认前不会写入。",
+      "unchanged_before_confirm": true,
+      "result": "已新增任务「整理读书笔记」（截止 2026-12-28）。",
+      "replay_http": 409,
+      "tasks_after": [
+        {
+          "id": 1,
+          "title": "整理读书笔记",
+          "done": false,
+          "due": "2026-12-28",
+          "book_id": null
+        }
+      ]
+    },
+    {
+      "input": "查看我的任务",
+      "provider": "ollama",
+      "reply": "共 1 条任务记录。\n#1 待办 · 整理读书笔记（2026-12-28）",
+      "unchanged_before_confirm": true,
+      "tasks_after": [
+        {
+          "id": 1,
+          "title": "整理读书笔记",
+          "done": false,
+          "due": "2026-12-28",
+          "book_id": null
+        }
+      ]
+    },
+    {
+      "input": "把任务 #1 改为 复习第二章",
+      "provider": "ollama",
+      "reply": "操作预览\n修改任务 #1「整理读书笔记」为「复习第二章」\n请在 5 分钟内确认，确认前不会写入。",
+      "unchanged_before_confirm": true,
+      "result": "已修改任务 #1「整理读书笔记」为「复习第二章」。",
+      "replay_http": 409,
+      "tasks_after": [
+        {
+          "id": 1,
+          "title": "复习第二章",
+          "done": false,
+          "due": "2026-12-28",
+          "book_id": null
+        }
+      ]
+    },
+    {
+      "input": "完成任务 #1",
+      "provider": "ollama",
+      "reply": "操作预览\n完成任务 #1「复习第二章」\n请在 5 分钟内确认，确认前不会写入。",
+      "unchanged_before_confirm": true,
+      "result": "已完成任务 #1「复习第二章」。",
+      "replay_http": 409,
+      "tasks_after": [
+        {
+          "id": 1,
+          "title": "复习第二章",
+          "done": true,
+          "due": "2026-12-28",
+          "book_id": null
+        }
+      ]
+    },
+    {
+      "input": "删除任务 #1",
+      "provider": "ollama",
+      "reply": "操作预览\n删除任务 #1「复习第二章」\n请在 5 分钟内确认，确认前不会写入。",
+      "unchanged_before_confirm": true,
+      "result": "已删除任务 #1「复习第二章」。",
+      "replay_http": 409,
+      "tasks_after": []
+    }
+  ]
+}

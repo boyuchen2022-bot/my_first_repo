@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "app" / "static"
 load_dotenv(ROOT / ".env")
 
-from . import core, library  # noqa: E402
+from . import assistant, core, library, transfer  # noqa: E402
 
 
 @asynccontextmanager
@@ -29,6 +29,8 @@ app = FastAPI(title="拾光书架", version="1.0.0", lifespan=lifespan)
 app.add_middleware(GZipMiddleware, minimum_size=1400)
 app.include_router(core.router)
 app.include_router(library.router)
+app.include_router(assistant.router)
+app.include_router(transfer.router)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 _limits = {"/api/auth/register": 16, "/api/auth/login": 60, "/api/chat": 45, "/api/import": 16}
 _hits = defaultdict(deque)
@@ -86,5 +88,7 @@ def health():
     with core.connect() as db:
         db.execute("SELECT id FROM books LIMIT 1").fetchone()
     return dict(service="shiguang", status="ok", database="ok")
+
+
 
 

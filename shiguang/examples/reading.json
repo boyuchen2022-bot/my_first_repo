@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "books": [
+    {"id": 11, "title": "瓦尔登湖", "author": "梭罗", "category": "散文", "pages": 368, "page": 96, "cover": 3},
+    {"id": 12, "title": "从一到无穷大", "author": "乔治·伽莫夫", "category": "科普", "pages": 320, "cover": 6}
+  ],
+  "tasks": [
+    {"title": "摘抄湖边的四季描写", "book_id": 11},
+    {"title": "读完第一章并记录两个问题", "book_id": 12}
+  ]
+}
