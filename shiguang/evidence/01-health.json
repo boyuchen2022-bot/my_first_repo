@@ -1,0 +1,8 @@
+{
+  "GET /api/health": {
+    "service": "shiguang",
+    "status": "ok"
+  },
+  "status": 200,
+  "GET /": 200
+}

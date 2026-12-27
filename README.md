@@ -1,3 +1,9 @@
+# [拾光书架 · 阅读计划与借阅管理](shiguang/README.md)
+
+本次实习项目位于 [shiguang](shiguang) 目录，原有 [pro-intern-demo](pro-intern-demo) 示例和提交记录已保留。
+
+---
+
 # FastAPI 待办事项 Demo
 一个基于FastAPI + SQLite 的轻量待办管理系统，实现完整CRUD接口。
 
