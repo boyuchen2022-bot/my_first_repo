@@ -1,0 +1,304 @@
+{
+  "环境": "Playwright Chromium + Uvicorn + 临时 SQLite + Ollama",
+  "页面与数据库": [
+    {
+      "网页操作": "新增前",
+      "SQL": "SELECT id,title,done,due FROM tasks WHERE id > 12 AND owner=1;",
+      "sqlite3": []
+    },
+    {
+      "网页操作": "新增阅读任务",
+      "SQL": "SELECT id,title,done,due FROM tasks WHERE id > 12 AND owner=1;",
+      "sqlite3": [
+        {
+          "id": 13,
+          "title": "验收：整理读书笔记",
+          "done": 0,
+          "due": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "网页操作": "修改任务名称",
+      "SQL": "SELECT id,title,done,due FROM tasks WHERE id > 12 AND owner=1;",
+      "sqlite3": [
+        {
+          "id": 13,
+          "title": "验收：摘录湖畔描写",
+          "done": 0,
+          "due": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "网页操作": "点击完成",
+      "SQL": "SELECT id,title,done,due FROM tasks WHERE id > 12 AND owner=1;",
+      "sqlite3": [
+        {
+          "id": 13,
+          "title": "验收：摘录湖畔描写",
+          "done": 1,
+          "due": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "网页操作": "删除后",
+      "SQL": "SELECT id,title,done,due FROM tasks WHERE id > 12 AND owner=1;",
+      "sqlite3": []
+    }
+  ],
+  "导出后重新导入": {
+    "图书": 9,
+    "任务": 7,
+    "无重复": true
+  },
+  "浏览器错误": [],
+  "请求": [
+    [
+      "GET",
+      "/api/showcase",
+      200
+    ],
+    [
+      "POST",
+      "/api/auth/login",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "PATCH",
+      "/api/books/1",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "POST",
+      "/api/books",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "PATCH",
+      "/api/books/25",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "PATCH",
+      "/api/books/25",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "DELETE",
+      "/api/books/25",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "POST",
+      "/api/tasks",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "PATCH",
+      "/api/tasks/13",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "PATCH",
+      "/api/tasks/13",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "DELETE",
+      "/api/tasks/13",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "GET",
+      "/api/ai/status",
+      200
+    ],
+    [
+      "POST",
+      "/api/chat",
+      200
+    ],
+    [
+      "POST",
+      "/api/chat/confirm",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "POST",
+      "/api/chat",
+      200
+    ],
+    [
+      "GET",
+      "/api/ai/status",
+      200
+    ],
+    [
+      "POST",
+      "/api/chat/confirm",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "GET",
+      "/api/export",
+      200
+    ],
+    [
+      "POST",
+      "/api/import",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "GET",
+      "/api/ai/status",
+      200
+    ],
+    [
+      "POST",
+      "/api/chat",
+      200
+    ],
+    [
+      "POST",
+      "/api/chat/confirm",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "POST",
+      "/api/auth/logout",
+      200
+    ],
+    [
+      "GET",
+      "/api/showcase",
+      200
+    ],
+    [
+      "POST",
+      "/api/auth/login",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "GET",
+      "/api/admin/users",
+      200
+    ],
+    [
+      "PATCH",
+      "/api/admin/users/3",
+      200
+    ],
+    [
+      "GET",
+      "/api/admin/users",
+      200
+    ],
+    [
+      "POST",
+      "/api/auth/logout",
+      200
+    ],
+    [
+      "GET",
+      "/api/showcase",
+      200
+    ],
+    [
+      "POST",
+      "/api/auth/register",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "POST",
+      "/api/auth/logout",
+      200
+    ],
+    [
+      "GET",
+      "/api/showcase",
+      200
+    ]
+  ]
+}

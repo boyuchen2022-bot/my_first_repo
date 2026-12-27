@@ -249,3 +249,66 @@ def test_reject_bad_file(client, name, data, status):
     response = client.post("/api/chat", files={"file": (name, data)})
     assert response.status_code == status
     assert not _state(client)["books"] and not _state(client)["tasks"]
+
+
+def test_extract_tasks_local_only(client, monkeypatch):
+    lines = [
+        "待办：新书摘录",
+        "已完成：还书",
+        "- [x] 旧任务",
+        "- [ ] 复习",
+        "计划：写读后感",
+        "已取消预约",
+        "明天讨论结尾",
+        "随笔",
+    ]
+    files = {"file": ("list.txt", "\n".join(lines).encode())}
+    selected = [2, 3, 6, 7]
+    calls = []
+
+    def mock_post(url, **kwargs):
+        assert (
+            url.host == "127.0.0.1"
+            and not kwargs["follow_redirects"]
+            and not kwargs["trust_env"]
+        )
+        calls.append(url)
+        return httpx.Response(
+            200,
+            request=httpx.Request("POST", url),
+            json={"message": {"content": json.dumps(selected)}},
+        )
+
+    monkeypatch.setattr(assistant.httpx, "post", mock_post)
+    monkeypatch.setenv("OLLAMA_URL", "http://127.0.0.1:11434")
+    answer = _ask(client, "提取待办", "auto", files)
+    assert answer["provider"] == "ollama" and "校验" in answer["reply"]
+    assert not _state(client)["tasks"]
+    client.post(
+        "/api/chat/confirm", json={"confirmation": answer["confirmation"]}
+    ).raise_for_status()
+    state = _state(client)
+    assert not state["books"] and [t["title"] for t in state["tasks"]] == [
+        lines[i] for i in (0, 3, 4, 6)
+    ]
+    data = {"message": "提取任务", "provider": "ollama"}
+    selected[:] = [0, 42]
+    assert client.post("/api/chat", data=data, files=files).status_code == 503
+    assert (
+        client.post(
+            "/api/chat", data=data, files={"file": ("long.txt", b"X" * 2001)}
+        ).status_code
+        == 422
+    )
+    monkeypatch.setenv("OLLAMA_URL", "https://example.invalid")
+    assert client.post("/api/chat", data=data, files=files).status_code == 503
+    assert (
+        client.post(
+            "/api/chat", data={**data, "provider": "cloud"}, files=files
+        ).status_code
+        == 422
+    )
+    with core.connect() as db:
+        db.execute("UPDATE users SET role='viewer'")
+    assert client.post("/api/chat", data=data, files=files).status_code == 403
+    assert len(calls) == 2

@@ -1,6 +1,8 @@
 # 拾光书架
 
-个人阅读计划与借阅管理项目。用书籍、阅读待办和借还日期管理自己的小书架。与仓库原有示例相互独立。
+用阅读待办管理自己的书架。记录页码、笔记和借阅期限，用读书助手修改任务、提取附件中的待办，支持多角色账号与个人数据备份。
+
+![拾光书架桌面首页](evidence/04-home.png)
 
 ## 启动
 
@@ -9,6 +11,7 @@
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m app.seed
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8156
 ```
 
@@ -44,7 +47,7 @@ python -m venv .venv
 
 在 Ollama 中运行 `ollama pull qwen2.5:1.5b`，启动 Ollama，默认监听回环端口 11434。按需复制 `.env.example` 为 `.env`。云端使用兼容 Chat Completions 的 HTTPS 服务，填写 CLOUD_BASE_URL（含供应商要求的版本路径，程序追加 /chat/completions）、CLOUD_MODEL 和 CLOUD_API_KEY 并重启。密钥只放后端。本次实测包含本地 Ollama 和模拟云端接口，未使用真实云密钥。
 
-`POST /api/chat` 接收 multipart 表单 message、provider 和可选的 file。auto 优先本地 Ollama，rules 仅用规则，ollama 选择本地，cloud 显式选择云端。模型只接收白名单词构成的指令摘要，具体字段及附件由本地解析。模型识别结果与写入动词不符时使用本地规则，响应中 provider 标识实际来源。写操作先预览，调用 `POST /api/chat/confirm` 传入 JSON 的 confirmation，五分钟内一次有效。演示使用单进程，不在进程间共享待确认的操作。
+`POST /api/chat` 接收 multipart 表单 message、provider 和可选的 file。auto 优先本地 Ollama，rules 仅用规则，ollama 选择本地，cloud 显式选择云端。普通指令只发送白名单词构成的摘要，具体字段与书单由本地解析。只有显式调用 TXT 待办提取时，才把附件原文交给本机的 Ollama。模型识别结果与写入动词不符时使用本地规则，响应中 provider 标识实际来源。写操作先预览，调用 `POST /api/chat/confirm` 传入 JSON 的 confirmation，五分钟内一次有效。演示使用单进程，不在进程间共享待确认的操作。
 
 试着依次发送“新增任务 明天整理读书笔记”“查看我的任务”“把任务 #1 改为 复习第二章”“完成任务 #1”“删除任务 #1”。请按返回的实际编号替换 #1。也支持“《小王子》读到第 90 页”“把《小王子》借给小林 14 天”“归还《小王子》”。
 
@@ -56,4 +59,25 @@ python -m venv .venv
 访客可浏览示例，点击右上角注册或登录。会话令牌保存在当前标签页，数据库只存令牌摘要和 Argon2 密码散列。令牌有效期七天，退出时由服务端撤销。用户仅能查询自己的书架，普通读者可编辑，只读用户只能查看和导出。管理员点用户名进入“用户权限”，可变更其他账号角色，变更立即撤销原会话。管理员没有读取他人书架的特权。
 
 在书架点封面可以更新进度、修改笔记、借出或归还图书。“阅读计划”支持独立任务或关联某本书，可按期打卡。“借阅管理”按归还日期排序并标注逾期。“阅读统计”按当前页码和在架数据重算，不保留历史阅读时长。
+
+
+5. 打通聊天附件、任务提取、备份恢复和批量导入。详见 [网页与数据库对照](evidence/05-ui.json)、[导入证据](evidence/05-import.json) 和 [本机模型提取](evidence/05-extract.json)。
+
+## 导入、导出和附件
+
+- 登录后点用户名或页脚的“导入与导出”。导出 JSON 包含书籍和关联任务。导入会校验全文件，再合并到当前账号。重复记录跳过，关联编号按新账号重建，格式错误整体拒绝。直接导入限 16 MB。
+- 在读书助手点回形针，上传 [CSV](examples/books.csv)、[TXT 书单](examples/books.txt) 或 [JSON](examples/reading.json)。发送“仅分析”查看汇总，发送“导入这份书单”先看预览再确认。普通聊天附件限 1 MB 和 500 条，全部使用 UTF-8。
+- 要从会议记录提取待办，选择自动或 Ollama，上传 [TXT 纪要](examples/tasks.txt)，输入“提取任务”。本机模型挑选行号，服务端根据原文明确列出的待办、计划、已完成或已取消标记校验结果，只允许原文中的行成为待办。请人工核对后确认，特别注意模型可能遗漏或误选。限 8 KB、2000 字、30 行，每行不超过 160 字。
+- 普通 TXT 书单每行填写 `书名 | 作者 | 总页数 | 分类`，后三项可省略。CSV 支持 `书名,作者,总页数,分类,已读页数` 等列。备份包含个人笔记与借阅人，请妥善保管。
+
+## 复核
+
+在已安装开发依赖的环境运行 `python -m pytest -q` 和 `python -m ruff check app tests tools`。单元测试使用临时数据库。浏览器复核另需 `python -m pip install playwright==1.52.0`、`python -m playwright install chromium`、SQLite CLI 和本机 Ollama。在端口 8157 空闲时运行 `python -m tools.check_ui`，会用隔离的临时库重建界面证据。`python -m tools.check_extract` 可独立验证附件提取。
+
+| 场景 | 证据 |
+|---|---|
+| 阅读计划与借阅 | [完成任务](evidence/05-tasks.png) · [借出](evidence/05-loans.png) · [阅读统计](evidence/05-stats.png) |
+| 助手与数据 | [确认写入](evidence/05-chat.png) · [附件预览](evidence/05-attachment.png) · [纪要提取](evidence/05-extract.png) |
+| 权限 | [用户角色](evidence/05-admin.png) · [越权拦截](evidence/04-roles.json) |
+
 

@@ -1,4 +1,5 @@
 """拾光书架 HTTP 入口。静态资源之外的文件不对外提供。"""
+
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -15,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "app" / "static"
 load_dotenv(ROOT / ".env")
 
-from . import assistant, core, library, transfer  # noqa: E402
+from . import assistant, core, library, transfer
 
 
 @asynccontextmanager
@@ -32,7 +33,12 @@ app.include_router(library.router)
 app.include_router(assistant.router)
 app.include_router(transfer.router)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
-_limits = {"/api/auth/register": 16, "/api/auth/login": 60, "/api/chat": 45, "/api/import": 16}
+_limits = {
+    "/api/auth/register": 16,
+    "/api/auth/login": 60,
+    "/api/chat": 45,
+    "/api/import": 16,
+}
 _hits = defaultdict(deque)
 
 
@@ -40,7 +46,9 @@ _hits = defaultdict(deque)
 async def protect(request: Request, call_next):
     path = request.url.path.rstrip("/")
     if request.method in ("POST", "PATCH", "PUT", "DELETE"):
-        size = request.headers.get("content-length", "0" if request.method == "DELETE" else "")
+        size = request.headers.get(
+            "content-length", "0" if request.method == "DELETE" else ""
+        )
         if not size.isdecimal() or len(size) > 10:
             return JSONResponse({"detail": "请求需要 Content-Length"}, 411)
         cap = {"/api/import": 17 * 1024, "/api/chat": 1100}.get(path, 80)
@@ -87,8 +95,4 @@ def home():
 def health():
     with core.connect() as db:
         db.execute("SELECT id FROM books LIMIT 1").fetchone()
-    return dict(service="shiguang", status="ok", database="ok")
-
-
-
-
+    return {"service": "shiguang", "status": "ok", "database": "ok"}

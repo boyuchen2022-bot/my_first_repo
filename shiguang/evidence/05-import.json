@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-12-27T18:27:57+08:00",
+  "attachments": [
+    {
+      "file": "books.csv",
+      "provider": "rules",
+      "preview": "操作预览\n识别到 3 本图书、0 项任务。图书共 680 页，已读 130 页。\n《额尔古纳河右岸》 迟子建 · 312 页\n《飞鸟集》 泰戈尔 · 192 页\n《看不见的城市》 伊塔洛·卡尔维诺 · 176 页\n可整批导入，重复记录会跳过。\n请在 5 分钟内确认，确认前不会写入。",
+      "unchanged_before_confirm": true,
+      "result": "新增 3 本图书、0 条任务，跳过 0 条重复记录。"
+    },
+    {
+      "file": "books.txt",
+      "provider": "rules",
+      "preview": "操作预览\n识别到 3 本图书、0 项任务。图书共 752 页，已读 0 页。\n《城南旧事》 林海音 · 216 页\n《月亮与六便士》 毛姆 · 280 页\n《我与地坛》 史铁生 · 256 页\n可整批导入，重复记录会跳过。\n请在 5 分钟内确认，确认前不会写入。",
+      "unchanged_before_confirm": true,
+      "result": "新增 3 本图书、0 条任务，跳过 0 条重复记录。"
+    },
+    {
+      "file": "reading.json",
+      "provider": "rules",
+      "preview": "操作预览\n识别到 2 本图书、2 项任务。图书共 688 页，已读 96 页。\n《瓦尔登湖》 梭罗 · 368 页\n《从一到无穷大》 乔治·伽莫夫 · 320 页\n任务 · 摘抄湖边的四季描写\n任务 · 读完第一章并记录两个问题\n可整批导入，重复记录会跳过。\n请在 5 分钟内确认，确认前不会写入。",
+      "unchanged_before_confirm": true,
+      "result": "新增 2 本图书、2 条任务，跳过 0 条重复记录。"
+    }
+  ],
+  "same_user": {
+    "books": 0,
+    "tasks": 0,
+    "skipped": 10,
+    "message": "新增 0 本图书、0 条任务，跳过 10 条重复记录。"
+  },
+  "new_user": {
+    "books": 8,
+    "tasks": 2,
+    "skipped": 0,
+    "message": "新增 8 本图书、2 条任务，跳过 0 条重复记录。"
+  },
+  "restored_links": {
+    "摘抄湖边的四季描写": "瓦尔登湖",
+    "读完第一章并记录两个问题": "从一到无穷大"
+  },
+  "invalid_file_http": 422,
+  "unchanged_after_rejection": true
+}
