@@ -1,0 +1,80 @@
+{
+  "time": "2026-12-27T18:45:57+08:00",
+  "site": "https://anbpgurirppklxx3c5rhaelx3a.srv.us",
+  "proxy": false,
+  "account": "短期随机读者账号，已在核验后清理",
+  "checks": [
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/tasks/15",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/tasks/15",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/confirm",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "status": 401
+    }
+  ],
+  "same_local_sqlite_row": true,
+  "provider": "ollama"
+}

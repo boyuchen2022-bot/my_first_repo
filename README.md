@@ -2,6 +2,8 @@
 
 本次实习项目位于 [shiguang](shiguang) 目录，原有 [pro-intern-demo](pro-intern-demo) 示例和提交记录已保留。
 
+[运行中的书架](https://anbpgurirppklxx3c5rhaelx3a.srv.us/) · [项目说明](shiguang/README.md) · [验收证据](shiguang/evidence) · [单元测试](shiguang/tests)
+
 ---
 
 # FastAPI 待办事项 Demo

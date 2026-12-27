@@ -81,3 +81,17 @@ python -m venv .venv
 | 权限 | [用户角色](evidence/05-admin.png) · [越权拦截](evidence/04-roles.json) |
 
 
+
+6. 已在 Windows 本机运行并通过独立的 SSH 反向隧道提供 [HTTPS 公网演示](https://anbpgurirppklxx3c5rhaelx3a.srv.us/)。可查看 [连通性与资源比对](evidence/06-live.json)、[公网账号和写操作](evidence/06-public-actions.json) 以及 [测试结果](evidence/06-tests.txt)。
+
+## 部署与恢复
+
+本次选择本地电脑和内网穿透。Windows 运行 Python 3.11。服务监听 127.0.0.1:8156，前端同源请求 API，SQLite 默认文件为 data/shelf.sqlite3。只有静态目录向外提供文件。Ollama 仅供后端访问，不转发 11434 端口。
+
+1. 第一次安装可以双击 `首次安装.cmd`。使用虚拟环境安装开发依赖，生成演示账号后启动本机托管器。若已在前台手动运行 Uvicorn，先结束前台进程，避免占用同一端口。
+2. 使用 `启动本地.cmd` 或 `启动公网.cmd` 启动后台托管器。公网模式需要 Windows OpenSSH 客户端和到 srv.us 的 SSH 连接。双击 `查看状态.cmd` 获取已验证的地址，`停止服务.cmd` 仅停止本项目托管的服务和隧道。若要从公网切回本地，先停止再启动本地。
+3. 命令行方式为 `python tools/serve.py start --public`、`python tools/serve.py status` 和 `python tools/serve.py stop`。托管器检查服务与数据库，断开后重试。专用 SSH 密钥位于本机 `%LOCALAPPDATA%\FastAPIDemos\shiguang`，请勿外传或放入仓库。更换主机或密钥，地址可能变化，请以 `data/public_url.txt` 和状态命令为准。
+4. 运行 `python tools/verify_live.py` 会复核公网健康检查、首页、静态文件、示例和未登录接口，并写入本轮结果。脚本不使用代理，仅记录网络出口的地区代码。一次 CN 验证不能保证所有运营商和时间段都可访问。核验公网增删改查时，使用随机的临时读者账号，结束后移除了该账号。
+5. 部署副本可在已信任的 main 分支执行 `python -m tools.deploy --public`，只快进拉取，测试通过后重启。`python -m tools.deploy --check` 只跑本机检查。未设置无人值守的 Git 回调。更新依赖需单独安装。演示库、环境文件及密码均不在版本控制中，迁移前请备份。
+6. 免费转发依赖电脑开机、网络、托管器及转发服务可用，重启电脑后要重新启动公网。仅用于短期课堂演示。不要复用真实密码或上传敏感笔记。断网时仍可在主机上打开本机入口使用本地数据和可用的本机模型。
+

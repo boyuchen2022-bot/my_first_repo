@@ -1,0 +1,144 @@
+{
+  "time": "2026-12-27T18:44:58+08:00",
+  "site": "https://anbpgurirppklxx3c5rhaelx3a.srv.us",
+  "proxies": false,
+  "TLS_verify": true,
+  "redirects": false,
+  "method": "匿名 HTTPS 直连，首页及静态资源逐字节比对。地区为运行核验脚本时的网络出口。耗时为最后一次请求的秒数。",
+  "checks": {
+    "GET /api/health": {
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.0,
+      "attempts": 1
+    },
+    "GET /": {
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.594,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    "GET /api/showcase": {
+      "expected": 200,
+      "status": 200,
+      "seconds": 0.984,
+      "attempts": 1
+    },
+    "GET /api/auth/me": {
+      "expected": 401,
+      "status": 401,
+      "seconds": 0.953,
+      "attempts": 1
+    },
+    "GET /api/state": {
+      "expected": 401,
+      "status": 401,
+      "seconds": 0.891,
+      "attempts": 1
+    },
+    "GET /api/admin/users": {
+      "expected": 401,
+      "status": 401,
+      "seconds": 0.937,
+      "attempts": 1
+    },
+    "GET /static/app.js": {
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.328,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    "GET /static/cover1.svg": {
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.297,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    "GET /static/cover2.svg": {
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.078,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    "GET /static/cover3.svg": {
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.062,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    "GET /static/cover4.svg": {
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.328,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    "GET /static/cover5.svg": {
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.516,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    "GET /static/cover6.svg": {
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.265,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    "GET /static/cover7.svg": {
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.5,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    "GET /static/cover8.svg": {
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.078,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    "GET /static/mark.svg": {
+      "expected": 200,
+      "status": 200,
+      "seconds": 0.906,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    "GET /static/reading.svg": {
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.094,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    "GET /static/style.css": {
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.265,
+      "attempts": 1,
+      "same_as_local": true
+    }
+  },
+  "health": {
+    "service": "shiguang",
+    "status": "ok",
+    "database": "ok"
+  },
+  "showcase": {
+    "books": 8,
+    "tasks": 4
+  },
+  "verified_static_files": 12,
+  "public_checks_passed": true,
+  "region_from_trace": "CN",
+  "cn_verified": true
+}
