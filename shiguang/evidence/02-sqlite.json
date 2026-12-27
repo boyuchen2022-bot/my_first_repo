@@ -1,0 +1,92 @@
+{
+  "环境": "FastAPI TestClient + sqlite3 CLI，独立临时数据库",
+  "sqlite3": "3.44.4",
+  "数据表": [
+    {
+      "name": "books"
+    },
+    {
+      "name": "sessions"
+    },
+    {
+      "name": "tasks"
+    },
+    {
+      "name": "users"
+    }
+  ],
+  "操作": [
+    {
+      "请求": "POST /api/books",
+      "状态码": 200,
+      "sqlite3 查询": "SELECT title, author, pages, page FROM books WHERE id=25;",
+      "库内结果": [
+        {
+          "title": "夜读札记",
+          "author": "示例作者",
+          "pages": 240,
+          "page": 12
+        }
+      ]
+    },
+    {
+      "请求": "GET /api/state",
+      "状态码": 200,
+      "sqlite3 查询": "SELECT title, author, pages, page FROM books WHERE id=25;",
+      "库内结果": [
+        {
+          "title": "夜读札记",
+          "author": "示例作者",
+          "pages": 240,
+          "page": 12
+        }
+      ]
+    },
+    {
+      "请求": "PATCH /api/books/25",
+      "状态码": 200,
+      "sqlite3 查询": "SELECT title, author, pages, page FROM books WHERE id=25;",
+      "库内结果": [
+        {
+          "title": "夜读札记",
+          "author": "示例作者",
+          "pages": 240,
+          "page": 106
+        }
+      ]
+    },
+    {
+      "请求": "DELETE /api/books/25",
+      "状态码": 200,
+      "sqlite3 查询": "SELECT title, author, pages, page FROM books WHERE id=25;",
+      "库内结果": []
+    }
+  ],
+  "命令行复核": [
+    {
+      "SQL": "INSERT INTO books(owner, title, author, category, cover, pages, page, note, borrower) SELECT id, 'CLI sample', '', 'Demo', 1, 90, 0, '', '' FROM users WHERE username='reader'; SELECT page FROM books WHERE title='CLI sample';",
+      "结果": [
+        {
+          "page": 0
+        }
+      ]
+    },
+    {
+      "SQL": "UPDATE books SET page=30 WHERE title='CLI sample'; SELECT page FROM books WHERE title='CLI sample';",
+      "结果": [
+        {
+          "page": 30
+        }
+      ]
+    },
+    {
+      "SQL": "DELETE FROM books WHERE title='CLI sample'; SELECT page FROM books WHERE title='CLI sample';",
+      "结果": []
+    }
+  ],
+  "完整性": [
+    {
+      "integrity_check": "ok"
+    }
+  ]
+}
