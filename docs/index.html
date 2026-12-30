@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾光书架 · 阅读计划与借阅管理</title>
+<meta name="description" content="用阅读待办管理自己的书架：记录页码、笔记和借阅期限，用读书助手修改任务、提取附件中的待办，支持多角色账号与个人数据备份。仓库内同时保留 FastAPI 待办助手示例 pro-intern-demo。">
+<style>
+:root{--ink:#0f172a;--muted:#5b6474;--bg:#f4f6fb;--card:#ffffff;--line:#e3e8f0;--a:#b45309;--b:#db2777;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+a{color:var(--a)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+.hero{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;padding:64px 0 56px}
+.hero .eyebrow{display:inline-block;font-size:.82rem;letter-spacing:.06em;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;margin:0 0 18px}
+.hero h1{margin:0 0 12px;font-size:clamp(1.9rem,4.6vw,2.9rem);line-height:1.25}
+.hero p.lead{margin:0 0 26px;max-width:780px;font-size:1.06rem;opacity:.94}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:10px 20px;border-radius:10px;font-weight:600;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(15,23,42,.25)}
+.btn.primary{background:#fff;color:var(--a)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.75);color:#fff}
+main{padding:34px 0 10px}
+section{margin:0 0 44px}
+h2{font-size:1.35rem;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:5px;height:1.1em;border-radius:3px;background:linear-gradient(var(--a),var(--b))}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(15,23,42,.05)}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:.9rem;color:var(--muted);border-top:1px solid var(--line)}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+.card h3{margin:0 0 6px;font-size:1.02rem}
+.card p{margin:0;font-size:.92rem;color:var(--muted)}
+pre{background:#0f172a;color:#e2e8f0;padding:18px 20px;border-radius:12px;overflow-x:auto;font-size:.92rem;line-height:1.6}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.note{font-size:.9rem;color:var(--muted);margin-top:10px}
+.links ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.links li a{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;font-weight:600;color:var(--ink)}
+.links li a::after{content:"→";color:var(--a)}
+.links li a:hover{border-color:var(--a)}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:.85rem;color:var(--muted)}
+@media (max-width:700px){.gallery{grid-template-columns:1fr}.hero{padding:46px 0 40px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">FastAPI · SQLAlchemy · SQLite · Ollama / 规则助手</p>
+    <h1>拾光书架 · 阅读计划与借阅管理</h1>
+    <p class="lead">用阅读待办管理自己的书架：记录页码、笔记和借阅期限，用读书助手修改任务、提取附件中的待办，支持多角色账号与个人数据备份。仓库内同时保留 FastAPI 待办助手示例 pro-intern-demo。</p>
+    <div class="actions">
+      <a class="btn primary" href="https://atomgit.com/gcw_OPUDHyO5/my_first_repo">源码</a>
+      <a class="btn ghost" href="https://github.com/boyuchen2022-bot/my_first_repo">GitHub 仓库</a>
+      
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>界面截图</h2>
+    <div class="gallery">
+      <figure><img src="assets/shot-01.jpg" alt="拾光书架 · 桌面首页" loading="lazy"><figcaption>拾光书架 · 桌面首页</figcaption></figure>
+      <figure><img src="assets/shot-02.jpg" alt="读书助手" loading="lazy"><figcaption>读书助手</figcaption></figure>
+      <figure><img src="assets/shot-03.jpg" alt="阅读任务" loading="lazy"><figcaption>阅读任务</figcaption></figure>
+      <figure><img src="assets/shot-04.jpg" alt="借阅登记" loading="lazy"><figcaption>借阅登记</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>功能一览</h2>
+    <div class="features">
+      <div class="card"><h3>拾光书架 · 书架与阅读</h3><p>书籍进度、笔记、借阅期限；阅读计划、借还登记、阅读统计；进度不允许超过总页数，日期按北京时间计算。</p></div>
+      <div class="card"><h3>拾光书架 · 读书助手</h3><p>自然语言修改任务 / 进度 / 借阅（如「《小王子》读到第 90 页」）；支持 TXT 附件提取待办；写操作先预览，5 分钟内确认一次有效。</p></div>
+      <div class="card"><h3>拾光书架 · 多角色账号</h3><p>reader 读者 / visitor 只读 / admin 管理员；Argon2 密码散列，令牌 7 天有效并在退出时撤销；管理员不能读取他人书架。</p></div>
+      <div class="card"><h3>pro-intern-demo · 待办管理</h3><p>FastAPI + SQLAlchemy + SQLite 的完整 CRUD：分页、按状态 / 优先级筛选、搜索、统计信息，首次启动自动建表并写入示例数据。</p></div>
+      <div class="card"><h3>pro-intern-demo · 自然语言助手</h3><p>一句话完成查询 / 推荐 / 新增 / 修改 / 删除 / 标记完成；修改前弹窗预览并确认，执行记录可展开查看解析方式、SQL 与结果。</p></div>
+      <div class="card"><h3>验收材料</h3><p>shiguang/evidence 含健康检查、SQLite 对照、Ollama 实测、角色实测与各界面截图；tests/ 为 pytest 用例。</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>快速开始</h2>
+    <pre><code>cd shiguang
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m app.seed
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8156</code></pre>
+    <p class="note">拾光书架启动后打开 http://127.0.0.1:8156/ ，接口文档在 /docs 。seed 生成 reader / visitor / admin 三组随机密码，保存在 data/accounts.txt。pro-intern-demo 位于仓库 pro-intern-demo/ 目录：pip install -r requirements.txt 后 uvicorn main:app --reload（默认 8000 端口）。</p>
+  </section>
+  <section class="links">
+    <h2>更多资料</h2>
+    <ul>
+      <li><a href="https://github.com/boyuchen2022-bot/my_first_repo/blob/main/shiguang/README.md">拾光书架 README</a></li>
+      <li><a href="https://github.com/boyuchen2022-bot/my_first_repo/blob/main/pro-intern-demo/README.md">pro-intern-demo README</a></li>
+      <li><a href="https://github.com/boyuchen2022-bot/my_first_repo/blob/main/pro-intern-demo/LEARNING.md">pro-intern-demo LEARNING.md</a></li>
+      <li><a href="https://github.com/boyuchen2022-bot/my_first_repo/tree/main/shiguang/evidence">拾光书架验收证据</a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    本项目为 FastAPI + SQLite 应用，本页是 GitHub Pages 项目主页（静态展示与运行说明）；完整交互需在本地按「快速开始」启动后端。源码托管于 <a href="https://github.com/boyuchen2022-bot/my_first_repo">github.com/boyuchen2022-bot/my_first_repo</a>，原始仓库：<a href="https://atomgit.com/gcw_OPUDHyO5/my_first_repo">https://atomgit.com/gcw_OPUDHyO5/my_first_repo</a>。
+  </div>
+</footer>
+</body>
+</html>
